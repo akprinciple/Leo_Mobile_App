@@ -1,12 +1,12 @@
 import { User } from '@/storage/users';
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { TouchableOpacity, View } from 'react-native';
+import { Share, TouchableOpacity } from 'react-native';
 
 type ShareProps = {
     user: User;
 };
 
-const Share = ({ user }: ShareProps) => {
+const ShareButton = ({ user }: ShareProps) => {
     const handleShare = async () => {
         try {
             const shareData = {
@@ -20,12 +20,10 @@ const Share = ({ user }: ShareProps) => {
     };
 
     return (
-        <View>
             <TouchableOpacity onPress={handleShare}>
                 <Ionicons name="share-social" size={24} color="blue" />
             </TouchableOpacity>
-        </View>
     )
 }
 
-export default Share
+export default ShareButton

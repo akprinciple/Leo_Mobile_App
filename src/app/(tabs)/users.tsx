@@ -1,3 +1,5 @@
+import ShareButton from '@/components/ShareButton';
+import ClipBoardBtn from '@/components/ClipBoardBtn';
 import { deleteUser, getUser, saveUser, User } from '@/storage/users';
 import { Ionicons } from '@expo/vector-icons';
 import * as Haptics from 'expo-haptics';
@@ -76,11 +78,13 @@ const users = () => {
             <View>
                 {Users.map((user) => (
                     <Text key={user.id} style={styles.userItem}>
-                   <View style={{width: '90%'}}>
+                   <View style={{width: '75%'}}>
                         <Text>
                             {user.name} - {user.email} - {user.phone} 
                         </Text>
                     </View>
+                    <ShareButton user={user} />
+                    <ClipBoardBtn user={user} />
                         <TouchableOpacity onLongPress={()=>handleDelete(user.id)}>
                             <Text style={styles.deleteButton}>
                                 <Ionicons name="trash" size={20} color="red" />
@@ -137,7 +141,7 @@ const users = () => {
       deleteButton:{
         color: 'red',
         fontWeight: 'bold',
-        marginLeft: 10,
+   
         
       },
 })
